@@ -16,7 +16,7 @@ Certainly, here's the information you provided with minor formatting improvement
 
 For firmware downloads and further details, refer to the following resources:
 
-- Firmware Download Link: [Aruba Instant Firmware Download](http://www.arubalab.work/Instant/6.5.4.25/)
+- Firmware Download Link: [Aruba Instant Firmware Download](http://www.arubalab.work/Instant/6.5.4.25/) (or get it from this repository)
 
 - Reddit Discussion: [Aruba IAP-205 Reddit Discussion](https://www.reddit.com/r/ArubaNetworks/comments/c541pi/aruba_iap_205/)
 
