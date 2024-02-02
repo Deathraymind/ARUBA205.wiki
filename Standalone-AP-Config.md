@@ -31,6 +31,42 @@ upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114
 ```
 This command uses the TFTP protocol, so you must set up a TFTP server on a device and replace it with the IP address of the TFTP server, and be sure you put the firmware file in the directory that the TFTP server is configured to use. 
 
+```
+upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114
+
+pboot> upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114                                                                                                                                                                      
+eth0: link up.                                                                                                                                                                                                                            
+eth0: link up.                                                                                                                                                                                                                            
+eth0 up: 1 Gb/s full duplex                                                                                                                                                                                                               
+DHCP broadcast 1                                                                                                                                                                                                                          
+DHCP IP address: 172.16.1.66                                                                                                                                                                                                              
+DHCP subnet mask: 255.255.0.0                                                                                                                                                                                                             
+DHCP def gateway: 172.16.0.1                                                                                                                                                                                                              
+DHCP DNS server: 172.16.1.53                                                                                                                                                                                                              
+DHCP DNS domain: cyber.lan                                                                                                                                                                                                                
+Using eth0 device                                                                                                                                                                                                                         
+TFTP from server 172.16.1.13; our IP address is 172.16.1.66                                                                                                                                                                               
+Filename '/ArubaInstant_Taurus_6.5.4.25_86114'.                                                                                                                                                                                           
+Load address: 0x4000000                                                                                                                                                                                                                   
+Loading: T T T #####################T ############################################                                                                                                                                                        
+        #################################################################                                                                                                                                                                
+        ###################################T #######################                                                                                                                                                                     
+done                                                                                                                                                                                                                                      
+Bytes transferred = 12317728 (bbf420 hex)                                                                                                                                                                                                 
+                                                                                                                                                                                                                                         
+Image is signed; verifying checksum... passed                                                                                                                                                                                             
+SHA2 Signature available                                                                                                                                                                                                                  
+Signer Cert OK                                                                                                                                                                                                                            
+Policy Cert OK                                                                                                                                                                                                                            
+RSA signature verified using SHA2.                                                                                                                                                                                                        
+Erasing flash sector @ 0x1e100000...............................................................................................................................................................................................done      
+Erased 188 sectors                                                                                                                                                                                                                        
+Copying to flash...                                                                                                                                                                                                                       
+Writing ..................................................................................................................................................................................................................................e
+Verifying flash... 3079432 words were the same                                                                                                                                                                                            
+Upgrade successful.   
+```
+
 After the upgrade, reboot the device:
 
 ``` shell
