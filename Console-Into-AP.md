@@ -1,4 +1,4 @@
-
+# Minicom Installation and Serial Console Setup Documentation
 
 ## Introduction
 
