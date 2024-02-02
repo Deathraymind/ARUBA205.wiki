@@ -50,7 +50,7 @@ This command launches Minicom in setup mode, allowing you to configure the seria
    - Press `E` to configure the "Bps/Par/Bits" setting. Enter the appropriate values for your serial console (e.g., "9600 8N1" for 9600 baud rate, 8 data bits, no parity, and 1 stop bit).
    - Press `ENTER` to confirm the selection.
 
- +-----------------------------------------------------------------------+
+ ``` +-----------------------------------------------------------------------+
     | A -    Serial Device      : /dev/ttyUSB0                              |
     | B - Lockfile Location     : /var/lock                                 |
     | C -   Callin Program      :                                           |
@@ -66,7 +66,9 @@ This command launches Minicom in setup mode, allowing you to configure the seria
             | Save setup as..          |                    
             | Exit                     |                    
             | Exit from Minicom        |                    
-            +--------------------------+                    
+            +--------------------------+     
+
+```               
 
 
 3. After configuring the necessary settings, press `ENTER` again to save the changes.
