@@ -12,6 +12,11 @@ Before you can use Minicom to communicate with your serial console, you need to 
 sudo apt install minicom
 ```
 
+```
+sudo usermod -a -G dialout,uucp $USER
+
+```
+
 This command will use the `apt` package manager to install Minicom on your system.
 
 ## Step 2: Identifying the Serial Console
