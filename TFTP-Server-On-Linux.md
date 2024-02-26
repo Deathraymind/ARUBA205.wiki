@@ -55,15 +55,18 @@ This documentation provides step-by-step instructions for setting up a TFTP (Tri
    ```bash
    sudo chown -R nobody:nogroup /tftp
    ```
-```bash 
-sudo ufw allow 69
-```mv 
+
+
+   ```bash 
+   sudo ufw allow 69
+   ```
 
 To move the files to the /tftp directory use this command
 
-```bash
-mv ArubaInstant_Taurus_6.5.4.25_86114 /tftp
-```
+   ```bash
+   mv ArubaInstant_Taurus_6.5.4.25_86114 /tftp
+   ```
+
 ## Step 5: Restart Tftpd-hpa
 
 1. After configuring and creating the TFTP directory, restart the Tftpd-hpa service to apply the changes:
