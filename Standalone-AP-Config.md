@@ -9,11 +9,11 @@ During the upgrade process of the operating system (OS) for Aruba Instant Access
   ```
   upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677
   ```
-# This takes a long time..
+### This takes a long time..
   ```
   upgrade os 1 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677
   ```
-# This takes a long time..
+### This takes a long time..
 
   - These commands initiate the OS upgrade on the IAPs.
   - `os 0` and `os 1` specify separate partitions for the new OS on each AP.
