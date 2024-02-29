@@ -1,87 +1,35 @@
+The instructions you've provided relate to upgrading the operating system and configuring Aruba Instant Access Points (IAPs) within a network. Below is a detailed explanation of each command and its purpose in the configuration process:
 
+1. **Upgrade OS Command**: 
+   - `upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677`
+   - `upgrade os 1 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677`
+     - These commands initiate the operating system upgrade on the access points. The number following `os` (0 or 1) typically refers to the partition on which the new OS is to be installed. The IP address and path (`172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677`) specify the location of the new OS image on the network.
+     - Running this on both partitions ensures that both maintain the latest OS version, providing a fallback option in case of issues with one.
 
----
+2. **Proginv System Ccode Command**:
+   - `proginv system ccode CCODE-RW-de6fdb363ff04c13ee261ec04fbb01bdd482d1cd`
+     - This command alters the system's configuration code (ccode), which is essential for managing device licensing and features. The specific code provided (`CCODE-RW-de6fdb363ff04c13ee261ec04fbb01bdd482d1cd`) might be related to a particular set of features or regional settings.
 
-## Aruba IAP-205 Conversion to Standalone Mode
+3. **Invent -w Command**:
+   - This command is likely a shorthand or specific command for interacting with the device's inventory or configuration settings, particularly related to wireless settings. The `-w` flag might indicate a wireless-related configuration or inventory check. The context suggests it prepares the device for operation in its new role or with its new configuration.
 
-**Important Note**: GUI conversion to standalone mode was added in version 6.5.x.x of Aruba InstantOS. Follow these steps to convert an Aruba IAP-205 to standalone mode:
+4. **Factory Reset Command**:
+   - `factory_reset`
+     - This command resets the device to its factory default settings, removing all custom configurations, including network settings, passwords, and any specific configurations made to the device. It's a critical step to ensure that the device starts with a clean state before applying new configurations.
 
-1. Upgrade your IAP-205 to the appropriate firmware, such as "ArubaInstant_Taurus_6.5.4.18_77207." This version is believed to be the last release for IAP-205s.
+5. **Saveenv Command**:
+   - `saveenv`
+     - Executes the command to save the current environment settings or configurations to the device's non-volatile memory. This ensures that all changes made remain persistent across reboots. It's essential after making changes to the device's configuration to prevent loss of those changes.
 
-2. Use the GUI conversion option (web interface) under the "Maintenance" menu. Select "Standalone" to initiate the conversion. This process might take some time.
+6. **Boot Command**:
+   - `boot`
+     - This command initiates the device's boot process, loading the operating system and configurations as set up by the previous commands. It's the step that restarts the device with all the newly applied settings and updates.
 
-3. Optionally, you can perform the conversion in the CLI by using the command: `swarm-mode standalone.` Please note that this method wasn't tested during this documentation.
+7. **Master AP Configuration**:
+   - To provision an Instant AP as a master Instant AP:
+     - `(Instant AP)# iap-master`
+   - To verify if the Instant AP is provisioned as master Instant AP:
+     - `(Instant AP)# show ap-env`
+     - These commands are used to configure one of the Instant APs as the master within the network. The master AP manages configurations and distributes them to other APs in the network. The `iap-master` command sets an AP as the master, and `show ap-env` verifies its status, including checking if it's set as a master and its antenna type.
 
-4. Confirm that the IAP-205 now operates in standalone mode. It should work seamlessly within a network alongside newer OS/hardware IAP devices without conflicts.
-
-For firmware downloads and further details, refer to the following resources:
-
-- Firmware Download Link: [Aruba Instant Firmware Download](http://www.arubalab.work/Instant/6.5.4.25/) (or get it from this repository)
-
-- Reddit Discussion: [Aruba IAP-205 Reddit Discussion](https://www.reddit.com/r/ArubaNetworks/comments/c541pi/aruba_iap_205/)
-
-- Aruba Networks Official Documentation: [AP Console Settings](https://www.arubanetworks.com/techdocs/ArubaOS_64_Web_Help/Content/ArubaFrameStyles/AP_Config/AP_Console_Settings.htm)
-
-## CLI Firmware Upgrade:
-
-If you prefer the CLI method, use the following commands to upgrade the firmware:
-
-``` shell
-upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114
-```
-This command uses the TFTP protocol, so you must set up a TFTP server on a device and replace it with the IP address of the TFTP server, and be sure you put the firmware file in the directory that the TFTP server is configured to use. 
-
-```
-upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114
-
-pboot> upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.25_86114                                                                                                                                                                      
-eth0: link up.                                                                                                                                                                                                                            
-eth0: link up.                                                                                                                                                                                                                            
-eth0 up: 1 Gb/s full duplex                                                                                                                                                                                                               
-DHCP broadcast 1                                                                                                                                                                                                                          
-DHCP IP address: 172.16.1.66                                                                                                                                                                                                              
-DHCP subnet mask: 255.255.0.0                                                                                                                                                                                                             
-DHCP def gateway: 172.16.0.1                                                                                                                                                                                                              
-DHCP DNS server: 172.16.1.53                                                                                                                                                                                                              
-DHCP DNS domain: cyber.lan                                                                                                                                                                                                                
-Using eth0 device                                                                                                                                                                                                                         
-TFTP from server 172.16.1.13; our IP address is 172.16.1.66                                                                                                                                                                               
-Filename '/ArubaInstant_Taurus_6.5.4.25_86114'.                                                                                                                                                                                           
-Load address: 0x4000000                                                                                                                                                                                                                   
-Loading: T T T #####################T ############################################                                                                                                                                                        
-        #################################################################                                                                                                                                                                
-        ###################################T #######################                                                                                                                                                                     
-done                                                                                                                                                                                                                                      
-Bytes transferred = 12317728 (bbf420 hex)                                                                                                                                                                                                 
-                                                                                                                                                                                                                                         
-Image is signed; verifying checksum... passed                                                                                                                                                                                             
-SHA2 Signature available                                                                                                                                                                                                                  
-Signer Cert OK                                                                                                                                                                                                                            
-Policy Cert OK                                                                                                                                                                                                                            
-RSA signature verified using SHA2.                                                                                                                                                                                                        
-Erasing flash sector @ 0x1e100000...............................................................................................................................................................................................done      
-Erased 188 sectors                                                                                                                                                                                                                        
-Copying to flash...                                                                                                                                                                                                                       
-Writing ..................................................................................................................................................................................................................................e
-Verifying flash... 3079432 words were the same                                                                                                                                                                                            
-Upgrade successful.   
-```
-
-After the upgrade, reboot the device:
-
-``` shell
-reboot
-```
-
-## Additional Resources:
-
-For more information about Aruba IAP-205 conversion and swarm mode, refer to Aruba Networks' official documentation: [Swarm Mode](https://www.arubanetworks.com/techdocs/CLI-Bank/Content/instant/swarm-mode.htm)
-
-To access the device post-conversion, use the following credentials:
-
-- Username: admin
-- Password: admin
-
----
-
-This documentation should provide clear guidance for anyone looking to convert their Aruba IAP-205 to standalone mode in the future.
+After the initial configuration and setting one AP as the master, any additional Aruba APs added to the network will automatically assume slave roles, synchronizing their configurations with the master AP. This hierarchical setup simplifies managing a network of multiple APs, ensuring uniform settings and facilitating easier deployments and updates.
