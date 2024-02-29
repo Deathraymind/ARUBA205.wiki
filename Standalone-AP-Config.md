@@ -8,9 +8,9 @@ During the upgrade process of the operating system (OS) for Aruba Instant Access
 - **Step 2**: Execute the following commands:
   ```
   upgrade os 0 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677
-```
+  ```
 #This takes a long time..
-```
+  ```
   upgrade os 1 172.16.1.13:/ArubaInstant_Taurus_6.5.4.15_73677
   ```
 #This takes a long time..
